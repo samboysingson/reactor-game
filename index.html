@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reactor Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="control-pad" id="pad">
+    <div class="bolt tl"></div><div class="bolt tr"></div>
+    <div class="bolt bl"></div><div class="bolt br"></div>
+
+    <div class="top-bar">
+      <div class="title-badge">
+        <div class="hazard-tag"></div>
+        <h1>Reactor Pad MK-IV</h1>
+      </div>
+      <div class="quota-box">
+        <div class="quota-label" id="quotaLabel">Quota 1 • Survive</div>
+        <div class="quota-timer" id="timerDisplay">1:00</div>
+      </div>
+      <div class="orders-box">
+        <div class="orders-top">
+          <span>The Orders</span>
+          <span id="orderStatus">0.0s / 3.0s</span>
+        </div>
+        <div class="order-text" id="orderText">Hold Lasers at MED for 3s</div>
+        <div class="order-progress-bg"><div class="order-progress-fill" id="orderFill"></div></div>
+      </div>
+    </div>
+
+    <div class="window-frame">
+      <div class="window-status" id="coreStatusText">CORE STATUS: STABLE</div>
+      <div class="score-badge" id="scoreText">ORDERS COMPLETED: 0</div>
+      <canvas id="reactorCanvas"></canvas>
+      <div class="overlay" id="gameOverOverlay">
+        <h2 id="disasterTitle">MELTDOWN</h2>
+        <p id="disasterDesc">Laser stabilization dropped to LOW!</p>
+        <button class="restart-btn" onclick="resetGame()">Restart Reactor</button>
+      </div>
+    </div>
+
+    <div class="controls-deck">
+      <div class="panel">
+        <div class="panel-title"><span>Power Lasers</span><span id="avgPowerBadge">AVG: MED</span></div>
+        <div class="lasers-grid">
+          <div class="laser-unit">
+            <span>LEFT LASER</span>
+            <div class="btn-group">
+              <button class="ctrl-btn" id="L-low" onclick="setLaser('left', 1)">LOW</button>
+              <button class="ctrl-btn active-med" id="L-med" onclick="setLaser('left', 2)">MED</button>
+              <button class="ctrl-btn" id="L-max" onclick="setLaser('left', 3)">MAX</button>
+            </div>
+          </div>
+          <div class="laser-unit">
+            <span>RIGHT LASER</span>
+            <div class="btn-group">
+              <button class="ctrl-btn" id="R-low" onclick="setLaser('right', 1)">LOW</button>
+              <button class="ctrl-btn active-med" id="R-med" onclick="setLaser('right', 2)">MED</button>
+              <button class="ctrl-btn" id="R-max" onclick="setLaser('right', 3)">MAX</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>Laser Stabilization</span><span id="stabLevelText">MAX (85%)</span></div>
+        <div class="stab-controls">
+          <div class="stab-bar-wrap"><div class="stab-fill" id="stabFill"></div></div>
+          <div class="btn-group">
+            <button class="ctrl-btn" id="S-low" onclick="boostStab(20)">LOW</button>
+            <button class="ctrl-btn" id="S-med" onclick="boostStab(60)">MED</button>
+            <button class="ctrl-btn active-max" id="S-max" onclick="boostStab(100)">MAX</button>
+          </div>
+          <div class="stab-hint">Knob drifts down over time — click MED or MAX to stabilize!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
